@@ -7,18 +7,18 @@ const xCenter: number = canvas.width / 2
 const yCenter: number = canvas.height / 2
  
 const rectangle = {
-    Width: 400,
+    Width: 200,
     Height: 200,
-    x: xCenter - 200,
-    y: yCenter - 100
+    x: xCenter - 100,
+    y: yCenter - 300
 }
 drawRectangle(rectangle, "blue")
 
 const rectangle2 = {
-    Width: 200,
-    Height: 100,
-    x: xCenter - 20,
-    y: yCenter - 25
+    Width: 300,
+    Height: 50,
+    x: xCenter - 200,
+    y: yCenter - 225
 }
 drawRectangle(rectangle2, "white")
 

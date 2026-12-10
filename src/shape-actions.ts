@@ -127,11 +127,15 @@ export class SelectAction extends BaseAction {
     * Returns the status message displayed when the Select action is active.
     */
     public get status(): string {
-        return "Click an shape to select it. "
+        return "Click an shape to select it. Hold CTRL while clicking to select multiple shapes. "
     }
 
     /**
-    * Handles the mouse click event for the Select action.
+    * Handles the mouse down event for the Select action.
+    * With CTRL pressed the clicked shape is added to the selected shapes and clicking
+    * empty space keeps the selection. Without CTRL the clicked shape becomes the only
+    * selected shape, unless it is already selected, in which case the selection is kept
+    * so that the selected shapes can be dragged together.
     * 
     * @param e browser mouse event.
     */
@@ -140,8 +144,14 @@ export class SelectAction extends BaseAction {
 
         const shape: Shape = this.shapeViewer.getShapeAt(e.offsetX, e.offsetY)
 
-        if (shape) {
-            this.shapeViewer.selectShape(shape)
+        if (e.ctrlKey) {
+            if (shape) {
+                this.shapeViewer.addToSelection(shape)
+            }
+        } else if (shape) {
+            if (!this.shapeViewer.isSelected(shape)) {
+                this.shapeViewer.selectShape(shape)
+            }
         } else {
             this.shapeViewer.clearSelection()
         }
@@ -269,11 +279,16 @@ export class MoveAction extends BaseAction {
     }
 
     /**
-    * Starts the drag if at least one shape is selected.
+    * Starts the drag if at least one shape is selected and CTRL is not pressed.
     * 
     * @param e browser mouse event.
     */
     public onMouseDown(e: MouseEvent): void {
+        if (e.ctrlKey) {
+            this.prevPoint = null
+            return
+        }
+
         if (this.shapeViewer.getSelectedShapes().length > 0) {
             this.prevPoint = new Point(e.offsetX, e.offsetY)
         }
@@ -285,6 +300,12 @@ export class MoveAction extends BaseAction {
     * @param e browser mouse event.
     */
     public onMouseMove(e: MouseEvent): void {
+        // Moving is disabled while CTRL is pressed, because it is used for multiple selection.
+        if (e.ctrlKey) {
+            this.prevPoint = null
+            return
+        }
+
         if (this.prevPoint) {
             const translationVector = new Point(
                 e.offsetX - this.prevPoint.x,

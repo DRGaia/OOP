@@ -12,7 +12,7 @@ export class ShapeViewer implements ShapeChangeListener {
     private _ctx: CanvasRenderingContext2D
     private _canvas: HTMLCanvasElement
     private _shapes: Shape[]
-    private _selectedShape: Shape
+    private _selectedShapes: Shape[] = []
     private _selectionListeners: ShapeSelectionListener[] = [];
 
     public constructor(canvasElement: HTMLCanvasElement) {
@@ -26,7 +26,7 @@ export class ShapeViewer implements ShapeChangeListener {
     }
 
     public getSelectedShapes(): Shape[] {
-        return this._selectedShape ? [this._selectedShape] : []
+        return [...this._selectedShapes]
     }
 
     private fireSelectionEvent(event: ShapeSelectionEvent): void {
@@ -68,10 +68,42 @@ export class ShapeViewer implements ShapeChangeListener {
         return shape
     }
 
+    /**
+     * Makes the specified shape the only selected shape.
+     * Passing null clears the selection.
+     * 
+     * @param shape the shape to select.
+     */
     public selectShape(shape: Shape): void {
-        this._selectedShape = shape
+        this._selectedShapes = shape ? [shape] : []
         this.draw()
-        this.fireSelectionEvent(new ShapeSelectionEvent(shape));
+        this.fireSelectionEvent(new ShapeSelectionEvent(this._selectedShapes));
+    }
+
+    /**
+     * Adds the specified shape to the selected shapes, keeping the previous selection.
+     * Nothing happens if the shape is already selected.
+     * 
+     * @param shape the shape to add to the selection.
+     */
+    public addToSelection(shape: Shape): void {
+        if (!shape || this._selectedShapes.indexOf(shape) >= 0) {
+            return
+        }
+        this._selectedShapes.push(shape)
+        this.draw()
+        this.fireSelectionEvent(new ShapeSelectionEvent(this._selectedShapes));
+    }
+
+    /**
+     * Checks whether the specified shape is currently selected.
+     * 
+     * @param shape the shape to check.
+     * 
+     * @returns true if the shape is selected.
+     */
+    public isSelected(shape: Shape): boolean {
+        return this._selectedShapes.indexOf(shape) >= 0
     }
 
     public clearSelection(): void {
@@ -84,7 +116,7 @@ export class ShapeViewer implements ShapeChangeListener {
         this._shapes.forEach(shape => {
             this._ctx.save()
             shape.draw(this._ctx)
-            if (shape == this._selectedShape) {
+            if (this._selectedShapes.indexOf(shape) >= 0) {
                 shape.drawSelectionBorder(this._ctx)
             }
             this._ctx.restore()

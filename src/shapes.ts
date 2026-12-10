@@ -240,6 +240,52 @@ export class rectangle extends BaseShape {
     }
 
     /**
+     * Gets the width of the rectangle.
+     * 
+     * @returns the width of the rectangle.
+     */
+    public get width(): number {
+        return this.size.width
+    }
+
+    /**
+     * Sets the width of the rectangle and notifies the listeners about the change.
+     * Values that are not positive numbers are ignored.
+     * 
+     * @param width the new width of the rectangle.
+     */
+    public set width(width: number) {
+        if (!(width > 0)) {
+            return
+        }
+        this.size = new Size(width, this.size.height)
+        this.fireChangeEvent(new ShapeChangeEvent(this))
+    }
+
+    /**
+     * Gets the height of the rectangle.
+     * 
+     * @returns the height of the rectangle.
+     */
+    public get height(): number {
+        return this.size.height
+    }
+
+    /**
+     * Sets the height of the rectangle and notifies the listeners about the change.
+     * Values that are not positive numbers are ignored.
+     * 
+     * @param height the new height of the rectangle.
+     */
+    public set height(height: number) {
+        if (!(height > 0)) {
+            return
+        }
+        this.size = new Size(this.size.width, height)
+        this.fireChangeEvent(new ShapeChangeEvent(this))
+    }
+
+    /**
      * Moves the rectangle by the specified vector and notifies the listeners.
      * 
      * @param vector the translation vector.

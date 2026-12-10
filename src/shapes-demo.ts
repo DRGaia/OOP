@@ -13,47 +13,24 @@ const rectangle = {
     height: 200,
 
     draw: function() {
-        ctx.fillStyle = "#006A4E",
+        ctx.fillStyle = "#6e0056",
         ctx.fillRect(this.x, this.y, this.width, this.height)
     }
 };
 
-const rectangle2 = {
-    x: xCenter - 190,
-    y: yCenter - 93,
-    width: 400,
-    height: 200,
 
-    draw: function() {
-        ctx.fillStyle = "#008a65ff",
-        ctx.fillRect(this.x, this.y, this.width, this.height)
-    }
-};
 
-const rectangle3 = {
-    x: xCenter - 180,
-    y: yCenter - 86,
-    width: 400,
-    height: 200,
 
-    draw: function() {
-        ctx.fillStyle = "#009c73ff",
-        ctx.fillRect(this.x, this.y, this.width, this.height)
-    }
-};
-
-rectangle3.draw() // Bottom
-rectangle2.draw() // Middle
-rectangle.draw() // Top
+rectangle.draw()
 
 const circle = {
-    x: xCenter - 20,
+    x: xCenter - 200,
     y: yCenter - 0,
     radius1: 70,
     radius2: 0,
 
     draw: function() {
-        ctx.fillStyle = "#DA291C"
+        ctx.fillStyle = "#614444"
         ctx.beginPath();
         ctx.arc(circle.x, circle.y, circle.radius1, circle.radius2, circle.radius1 * Math.PI)
         ctx.fill();
